@@ -1,0 +1,81 @@
+# STRIKE FORCE — Complete Prototype Guide
+
+## Project Location
+
+```text
+C:\Users\ADMIN\.gemini\antigravity\scratch\StrikeForce
+```
+
+## Full Folder Structure (Every Folder Populated)
+
+```text
+StrikeForce/
+├── SETUP_GUIDE.md
+└── Assets/
+    ├── Audio/
+    │   └── README_AUDIO.md
+    ├── Materials/
+    │   └── README_MATERIALS.md
+    ├── Prefabs/
+    │   └── README_PREFABS.md
+    ├── Scenes/
+    │   └── README_SCENES.md
+    └── Scripts/
+        ├── Core/
+        │   ├── GameTeam.cs
+        │   ├── MatchManager.cs
+        │   ├── TeamMember.cs
+        │   └── TrainingArenaBuilder.cs
+        ├── Networking/
+        │   ├── IMatchTransport.cs
+        │   ├── LocalMatchFoundation.cs
+        │   └── NGO_MULTIPLAYER_GUIDE.md
+        ├── Player/
+        │   ├── EnergyTagger.cs
+        │   ├── FirstPersonCamera.cs
+        │   ├── PlayerController.cs
+        │   └── PlayerHealth.cs
+        └── UI/
+            ├── MainMenuUI.cs
+            ├── MobileHUDController.cs
+            ├── MobileJoystick.cs
+            ├── SettingsPanelUI.cs
+            └── TouchLookArea.cs
+```
+
+## Where Every Script Belongs
+
+| Script | Attach To | Purpose |
+| --- | --- | --- |
+| `Player/PlayerController.cs` | `Player` (root) | `CharacterController` movement, jump, crouch, mobile hooks |
+| `Player/FirstPersonCamera.cs` | `Main Camera` (child of `Player`) | Yaw/pitch look, crouch eye-height, mouse + touch look |
+| `Player/PlayerHealth.cs` | `Player` & targets | Health, death, respawn, HUD events |
+| `Player/EnergyTagger.cs` | `Player` (root) | Fictional energy-tag raycast action + team check |
+| `Core/GameTeam.cs` | *(no component needed)* | `Alpha` / `Bravo` enum & colors |
+| `Core/MatchManager.cs` | `GameManagers` | 5v5 Team Deathmatch timer, scores, winner event |
+| `Core/TeamMember.cs` | `Player` & targets | Team ID, reports eliminations to `MatchManager` |
+| `Core/TrainingArenaBuilder.cs` | `GameManagers` | Builds the 1 small training arena from primitives + spawns targets |
+| `Networking/IMatchTransport.cs` | *(interface)* | Contract for local or online 5v5 transport |
+| `Networking/LocalMatchFoundation.cs` | `GameManagers` | Local 10-player / 5v5 balanced roster & sync hooks |
+| `UI/MainMenuUI.cs` | Main Menu `Canvas` | Play, Multiplayer, Settings, Exit |
+| `UI/SettingsPanelUI.cs` | `SettingsPanel` | Graphics quality, volume, sensitivity (`PlayerPrefs`) |
+| `UI/MobileJoystick.cs` | Joystick background `Image` | Left-side touch movement joystick |
+| `UI/TouchLookArea.cs` | Right-side transparent `Image` | Touchscreen camera rotation area |
+| `UI/MobileHUDController.cs` | Gameplay HUD `Canvas` | Connects buttons, HP bar, scores, timer, results panel |
+
+## Mobile Optimization Checklist (Android & iOS)
+
+- Use **URP (Mobile)** or **Built-in** with simple `Standard`/`Lit` materials (no heavy post-processing).
+- Keep the arena static (`isStatic = true`, already set by `TrainingArenaBuilder`) and bake lighting for final builds.
+- Limit real-time lights to 1 Directional Light.
+- Use `SettingsPanelUI` **Low / Medium / High** quality levels for smooth performance on older phones.
+- Set **Active Input Handling** in **Edit → Project Settings → Player → Other Settings** to **Input Manager (Old)** or **Both**.
+
+## Quick Test Controls (Unity Editor)
+
+- **WASD** — Move
+- **Mouse** — Look (**Esc** unlocks cursor, left-click re-locks)
+- **Space** — Jump
+- **C** — Crouch toggle
+- **Left Click** — Energy-tag pulse
+- **K** — Debug self-damage (`-25 HP`, respawns at `0 HP`)
